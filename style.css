@@ -1,0 +1,80 @@
+/* Centraliza todo o conteúdo na tela */
+body {
+  font-family: Arial, sans-serif;
+  background: #9f55ff;
+  color: #fff;
+  margin: 0;
+  height: 100vh; /* altura total da tela */
+  display: flex;
+  flex-direction: column; /* mantém o título em cima do tabuleiro */
+  justify-content: center; /* centraliza verticalmente */
+  align-items: center; /* centraliza horizontalmente */
+  text-align: center;
+}
+
+/* Espaçamento do título */
+h1 {
+  margin-bottom: 20px;
+}
+
+/* Tabuleiro */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px); /* 3 colunas de 100px */
+  gap: 10px;
+}
+
+/* Células */
+[data-cell] {
+  width: 100px;
+  height: 100px;
+  background: #222;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 64px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s;
+  color: white;
+}
+
+/* Hover do tabuleiro */
+.board.x:hover [data-cell]:not(.x):not(.circle) {
+  background-color: #8400db;
+}
+
+.board.circle:hover [data-cell]:not(.x):not(.circle) {
+  background-color: #e02875;
+}
+
+/* Mensagem de vitória */
+.winning-message {
+  display: none;
+  margin-top: 20px;
+  font-size: 24px;
+  color: #fff;
+}
+
+.winning-message.show-winning-message {
+  display: block;
+}
+
+/* Botão reiniciar */
+button[data-restart-button] {
+  margin-top: 10px;
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  background-color: #6200ea;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s;
+}
+
+button[data-restart-button]:hover {
+  background-color: #3700b3;
+}
